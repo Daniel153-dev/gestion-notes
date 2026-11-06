@@ -3,7 +3,7 @@
 
 def moyenne(notes):
     """Moyenne arithmétique d'une liste de notes sur 20."""
-    return sum(notes) / len(notes)
+    return round(sum(notes) / len(notes), 2)
 
 
 def mention(m):
