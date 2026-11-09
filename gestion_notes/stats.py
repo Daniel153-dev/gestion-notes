@@ -1,9 +1,9 @@
 """Statistiques simples sur une liste de notes."""
 
 
-def ecart(n):
+def ecart(notes):
     """Écart entre la meilleure et la moins bonne note."""
-    return max(n) - min(n)
+    return max(notes) - min(notes)
 
 
 def mediane(notes):
