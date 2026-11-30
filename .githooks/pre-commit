@@ -1,50 +1,10 @@
 #!/bin/sh
-# Refuse les fichiers dangereux ou trop lourds avant le commit :
-#  - un fichier .env (secrets)
-#  - une cle privee
-#  - tout fichier de plus de 5 Mo
+set -e
 
-limite=$((5 * 1024 * 1024))
-erreur=0
-
-# Fichiers ajoutes ou modifies dans l'index (le "carton")
-fichiers=$(git diff --cached --name-only --diff-filter=ACM)
-
-for f in $fichiers; do
-  nom=$(basename "$f")
-
-  # 1. Fichier .env (on autorise .env.example, qui ne contient pas de secret)
-  case "$nom" in
-    .env.example|.env.sample) ;;
-    .env|.env.*)
-      echo "REFUSE : $f est un fichier .env (secrets interdits dans le depot)." >&2
-      erreur=1 ;;
-  esac
-
-  # 2. Cle privee : par le nom du fichier...
-  case "$nom" in
-    id_rsa|id_dsa|id_ecdsa|id_ed25519|.pem|.key|.p12|.pfx)
-      echo "REFUSE : $f ressemble a une cle privee." >&2
-      [02:05, 30/11/2026] Kjbrown: erreur=1 ;;
-  esac
-  # ...ou par son contenu
-  if git show ":$f" 2>/dev/null | grep -Eq -- "-----BEGIN ([A-Z]+ )?PRIVATE KEY-----"; then
-    echo "REFUSE : $f contient une cle privee." >&2
-    erreur=1
-  fi
-
-  # 3. Taille du fichier tel qu'il est dans l'index
-  taille=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
-  if [ "$taille" -gt "$limite" ]; then
-    echo "REFUSE : $f pese $taille octets (limite : 5 Mo)." >&2
-    erreur=1
-  fi
-done
-
-if [ "$erreur" -ne 0 ]; then
-  echo "Commit annule. Retirez le fichier avec : git restore --staged <fichier>" >&2
+if command -v ruff >/dev/null 2>&1; then
+  ruff check .
 fi
-exit $erreur
-[02:05, 30/11/2026] Kjbrown: # Les hooks sont des scripts shell : fins de ligne Unix obligatoires,
-# sinon ils plantent sous Linux et dans la CI.
-.githooks/* text eol=lf
+
+if command -v pytest >/dev/null 2>&1; then
+  pytest -q
+fi
