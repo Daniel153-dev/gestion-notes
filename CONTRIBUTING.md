@@ -16,3 +16,8 @@ Viser `develop`, inclure `Closes #<numéro>`, être relu par un autre membre.
 
 ## Revue
 Pas de commit « wip » ni « correction typo » ; nettoyer avec `git rebase -i develop`.
+
+## Workflows GitHub Actions
+- `ci.yml` : tests et lint sur chaque pull request.
+- `release.yml` : publication automatique à chaque tag `v*`.
+- `pages.yml` : déploiement du site à chaque push sur `main`.
