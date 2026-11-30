@@ -1,0 +1,37 @@
+name: CI
+on:
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.11"
+      - name: Vérifier les messages de commit (Conventional Commits)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          motif='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'
+          erreur=0
+          for sha in $(git rev-list "$BASE_SHA..$HEAD_SHA"); do
+            msg=$(git log -1 --format=%s "$sha")
+            case "$msg" in "Merge "*) continue ;; esac
+            if printf '%s\n' "$msg" | grep -Eq "$motif"; then
+              echo "OK      $sha $msg"
+            else
+              echo "::error::Message refusé ($sha) : $msg"
+              erreur=1
+            fi
+          done
+          exit $erreur
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
