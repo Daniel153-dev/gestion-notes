@@ -4,4 +4,5 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 
 | Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
 |---|---|---|---|
-| | Daniel153-dev / nithadiene | Git | Tech Lead / Git |
+| NITHA DANIEL ROLLIN | Daniel153-dev / nithadiene | Git | Tech Lead / Git |
+| NKONO EBONG LOUIS CHARLES | death882004 | Git | Développeur / Sécurisation des données |
