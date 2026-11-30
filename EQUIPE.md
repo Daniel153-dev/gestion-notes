@@ -6,3 +6,4 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 |---|---|---|---|
 | | | | |
 | NKONO EBONG LOUIS CHARLES | death882004 | Git | Développeur / Sécurisation des données |
+|Kaldjob jean baptiste | kjbrown-03 | RSI | Hooks Git et outillage |
