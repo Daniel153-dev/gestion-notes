@@ -1,0 +1,26 @@
+#!/bin/sh
+# Refuse un message de commit qui ne suit pas Conventional Commits.
+# Format : type(portee optionnelle): description
+# Exemple : feat(notes): moyenne ponderee
+
+fichier_message="$1"
+premiere_ligne=$(head -n 1 "$fichier_message")
+
+# Messages generes par Git : on les laisse passer
+case "$premiere_ligne" in
+  "Merge "|"Revert \""|"fixup! "|"squash! ") exit 0 ;;
+esac
+
+types="feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert"
+motif="^($types)(\([a-z0-9._/-]+\))?!?: .+"
+
+if printf '%s\n' "$premiere_ligne" | grep -Eq "$motif"; then
+  exit 0
+fi
+
+echo "ERREUR : message de commit refuse." >&2
+echo "  Recu   : $premiere_ligne" >&2
+echo "  Format : type(portee): description" >&2
+echo "  Types  : feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert" >&2
+echo "  Exemple: feat(notes): moyenne ponderee" >&2
+exit 1
