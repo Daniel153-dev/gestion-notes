@@ -4,6 +4,5 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 
 | Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
 |---|---|---|---|
-| | | | |
 | NKONO EBONG LOUIS CHARLES | death882004 | Git | Développeur / Sécurisation des données |
-|Kaldjob jean baptiste | kjbrown-03 | RSI | Hooks Git et outillage |
+|Kaldjob jean baptiste | kjbrown-03 | Git| Developpeur Hooks Git et outillage |
