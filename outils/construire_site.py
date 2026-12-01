@@ -21,7 +21,7 @@ TYPES = {"feat": "Nouveautés", "fix": "Corrections", "docs": "Documentation"}
 
 def git(*args):
     r = subprocess.run(
-        ["git", *args], cwd=RACINE, capture_output=True, text=True, check=False)
+        ["git", *args], cwd=RACINE, capture_output=True, text=True,encoding="utf-8", check=False)
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
