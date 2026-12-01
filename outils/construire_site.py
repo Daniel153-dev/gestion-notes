@@ -15,23 +15,25 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "_site"
+VERSION_DEV = "version de développement"
 TYPES = {"feat": "Nouveautés", "fix": "Corrections", "docs": "Documentation"}
 
 
 def git(*args):
-    r = subprocess.run(["git", *args], cwd=RACINE, capture_output=True, text=True, check=False)
+    r = subprocess.run(
+        ["git", *args], cwd=RACINE, capture_output=True, text=True, check=False)
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
 def version_et_precedente():
     tags = git("tag", "--list", "v*", "--sort=-v:refname").split()
     if not tags:
-        return "version de développement", ""
+        return VERSION_DEV, ""
     return tags[0], (tags[1] if len(tags) > 1 else "")
 
 
 def changements(version, precedente):
-    if not version.startswith("v"):
+    if version == VERSION_DEV:
         intervalle = ["HEAD"]
     else:
         intervalle = [f"{precedente}..{version}"] if precedente else [version]
